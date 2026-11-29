@@ -1,55 +1,39 @@
 class Api::V1::PaintingsController < ApplicationController
-  before_action :set_painting, only: [:show, :update, :destroy]
+  before_action :set_painting, only: %i[show update destroy]
 
-  # GET /paintings
   def index
-    @paintings = Painting.all.sort_paintings
-
-    render json: @paintings, include: [:artist]
+    render json: Painting.includes(:artist).order(:title), include: :artist
   end
 
-  # GET /paintings/1
   def show
-    render json: @painting, include: [:artist]
+    render json: @painting, include: :artist
   end
 
-  # POST /paintings
   def create
-    @painting = Painting.new(painting_params)
+    painting = Painting.new(painting_params)
+    return render(json: painting, include: :artist, status: :created) if painting.save
 
-    if @painting.save
-      render json: @painting, include: [:artist], status: :created #location: @painting
-    else
-      render json: @painting.errors, status: :unprocessable_entity
-    end
+    render_validation_errors(painting)
   end
 
-  # PATCH/PUT /paintings/1
   def update
-    if @painting.update(painting_params)
-      render json: @painting
-    else
-      render json: @painting.errors, status: :unprocessable_entity
-    end
+    return render(json: @painting, include: :artist) if @painting.update(painting_params)
+
+    render_validation_errors(@painting)
   end
 
-  # DELETE /paintings/1
   def destroy
-    if @painting.destroy 
-      render json: {message: "Painting deleted!"}, status: 200
-    else
-      render json: {message: "Painting failed to delete! "}, status: :unprocessable_entity
-    end
+    @painting.destroy!
+    head :no_content
   end
 
   private
-    # Use callbacks to share common setup or constraints between actions.
-    def set_painting
-      @painting = Painting.find(params[:id])
-    end
 
-    # Only allow a trusted parameter "white list" through.
-    def painting_params
-      params.require(:painting).permit(:title, :style, :price, :url, :artist_id)
-    end
+  def set_painting
+    @painting = Painting.find(params[:id])
+  end
+
+  def painting_params
+    params.require(:painting).permit(:title, :style, :price, :url, :artist_id)
+  end
 end
