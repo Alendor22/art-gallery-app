@@ -18,4 +18,4 @@ COPY . .
 RUN mkdir -p tmp/pids tmp/cache tmp/sockets
 
 EXPOSE 3000
-CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]
+CMD ["sh", "-c", "bundle exec rails runner 'name = %q{Vercel Neon Validation}; artist = Artist.create!(name: name, age: 30, gender: %q{Test}); raise %q{readback failed} unless Artist.find(artist.id).name == name; id = artist.id; artist.destroy!; raise %q{cleanup failed} if Artist.exists?(id); puts %q{NEON_WRITE_READ_DELETE_OK}' && exec bundle exec puma -C config/puma.rb"]
