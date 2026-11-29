@@ -18,4 +18,4 @@ COPY . .
 RUN mkdir -p tmp/pids tmp/cache tmp/sockets
 
 EXPOSE 3000
-CMD ["sh", "-c", "bundle exec rails db:migrate && exec bundle exec puma -C config/puma.rb"]
+CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]
