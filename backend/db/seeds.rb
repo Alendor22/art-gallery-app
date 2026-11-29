@@ -28,6 +28,8 @@ paintings = [
 
 paintings.each do |attributes|
   artist = artist_records.fetch(attributes[:artist])
-  painting = Painting.find_or_initialize_by(title: attributes[:title], artist: artist)
+  matches = Painting.where(title: attributes[:title], artist: artist).order(:id)
+  painting = matches.first || Painting.new(title: attributes[:title], artist: artist)
   painting.update!(attributes.except(:artist))
+  matches.where.not(id: painting.id).delete_all
 end
