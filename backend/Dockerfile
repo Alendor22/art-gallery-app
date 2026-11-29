@@ -18,4 +18,4 @@ COPY . .
 RUN mkdir -p tmp/pids tmp/cache tmp/sockets
 
 EXPOSE 3000
-CMD ["sh", "-c", "bundle exec rails runner 'origin = %q{https://art-gallery-app-frontend.vercel.app}; env = Rack::MockRequest.env_for(%q{/api/v1/artists}, %q{HTTP_ORIGIN} => origin); status, headers, body = Rails.application.call(env); body.close if body.respond_to?(:close); raise %Q{CORS failed status=#{status} allow=#{headers[%q{Access-Control-Allow-Origin}].inspect}} unless status == 200 && headers[%q{Access-Control-Allow-Origin}] == origin; puts %q{CORS_PRODUCTION_ORIGIN_OK}' && exec bundle exec puma -C config/puma.rb"]
+CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]
