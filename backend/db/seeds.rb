@@ -16,14 +16,14 @@ artist_records = artists.to_h do |attributes|
 end
 
 paintings = [
-  { title: "The Marriage of Heaven and Hell", style: "Abstract art", price: "$6,000,000", url: "https://bit.ly/__TMBHH", artist: "Keith Harring" },
-  { title: "Guernica", style: "Cubism", price: "$200,000,000", url: "https://bit.ly/__Guernica", artist: "Pablo Picaso" },
-  { title: "The Starry Night", style: "Post-Impressionism", price: "$115,000,000", url: "https://bit.ly/_TSN", artist: "Vincent Van Gogh" },
-  { title: "Boxer", style: "Abstract art", price: "$13,522,500", url: "https://bit.ly/__Boxer", artist: "Jean-Michel Basquiat" },
-  { title: "The Triumph of Surrealism", style: "Surrealism", price: "$7,000,000", url: "https://bit.ly/_TTOS", artist: "Max Ernst" },
-  { title: "The Persistence of Memory", style: "Surrealism", price: "550,000,000", url: "https://bit.ly/_TPOM", artist: "Salvidor Dali" },
-  { title: "Campbells Soup Can", style: "Pop art", price: "$11,776,000", url: "https://bit.ly/_CSC", artist: "Andy Warhol" },
-  { title: "Saturn Devouring His Son", style: "Romanticism", price: "100,000,000", url: "https://bit.ly/__SDHS", artist: "Fransico Goya" }
+  { title: "The Marriage of Heaven and Hell", style: "Abstract art", price: 6000000, url: "https://bit.ly/__TMBHH", artist: "Keith Harring" },
+  { title: "Guernica", style: "Cubism", price: 200000000, url: "https://bit.ly/__Guernica", artist: "Pablo Picaso" },
+  { title: "The Starry Night", style: "Post-Impressionism", price: 115000000, url: "https://bit.ly/_TSN", artist: "Vincent Van Gogh" },
+  { title: "Boxer", style: "Abstract art", price: 13522500, url: "https://bit.ly/__Boxer", artist: "Jean-Michel Basquiat" },
+  { title: "The Triumph of Surrealism", style: "Surrealism", price: 7000000, url: "https://bit.ly/_TTOS", artist: "Max Ernst" },
+  { title: "The Persistence of Memory", style: "Surrealism", price: 550000000, url: "https://bit.ly/_TPOM", artist: "Salvidor Dali" },
+  { title: "Campbells Soup Can", style: "Pop art", price: 11776000, url: "https://bit.ly/_CSC", artist: "Andy Warhol" },
+  { title: "Saturn Devouring His Son", style: "Romanticism", price: 100000000, url: "https://bit.ly/__SDHS", artist: "Fransico Goya" }
 ]
 
 paintings.each do |attributes|
