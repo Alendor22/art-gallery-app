@@ -18,4 +18,4 @@ COPY . .
 RUN mkdir -p tmp/pids tmp/cache tmp/sockets
 
 EXPOSE 3000
-CMD ["sh", "-c", "bundle exec rails runner '[[%q{Guernica},%q{Pablo Picaso}],[%q{The Starry Night},%q{Vincent Van Gogh}],[%q{Boxer},%q{Jean-Michel Basquiat}],[%q{The Marriage of Heaven and Hell},%q{Keith Harring}]].each { |title,name| artist=Artist.find_by!(name:name); rows=Painting.where(title:title,artist:artist).order(:id); rows.offset(1).delete_all }; puts %q{SEED_DUPLICATES_CLEANED}' && exec bundle exec puma -C config/puma.rb"]
+CMD ["bundle", "exec", "puma", "-C", "config/puma.rb"]
